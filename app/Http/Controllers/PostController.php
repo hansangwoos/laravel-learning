@@ -3,10 +3,13 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Post;
 
 class PostController extends Controller
 {
     public function index(){
-        return "게시글 페이지 입니다.";
+
+        $posts = Post::all();
+        return view('posts.index',['posts' => $posts]);
     }
 }
