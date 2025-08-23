@@ -1,61 +1,49 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+## Laravel 기초 CRUD
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Laravel 학습을 위한 기초적인 CRUD 페이지 구현
+Laravel 을 이용한 기본적인 CRUD(Create,Read,Update,Delete) 기능을 가진 페이지 구성
+실무에서 사용되는 Laravel 패턴과 베스트 프랙틱스를 학습하며 기초적인 개발
 
-## About Laravel
+## 완성된 기초 기능
+- 게시글 목록 - 데이터베이스에서 모든 게시글 조회
+- 게시글 작성 - 폼 유효성 검사 포함
+- 게시글 수정 - 기존 데이터를 불러와서 수정
+- 게시글 삭제 - 안전한 삭제 확인
+- 성공/에러 메시지 - 사용자 피드백
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## 기술 스택
+- Backend : Laravel 12.x
+- Database : SQLite <= 기존 MySQL 을 사용하지만 간단한 기초 페이지로써 SQLite로 구성
+- Template : Blade
+- ORM : Eloquent
+- Development : Xampp, PHP 8.2
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## 기본 구조
+blog-project/
+├── app/
+│   ├── Http/Controllers/
+│   │   └── PostController.php      # 완전한 CRUD 컨트롤러
+│   └── Models/
+│       └── Post.php                # Eloquent 모델
+├── database/
+│   ├── migrations/
+│   │   └── create_posts_table.php  # 게시글 테이블 마이그레이션
+│   └── database.sqlite             # SQLite 데이터베이스
+├── resources/views/posts/
+│   ├── index.blade.php             # 게시글 목록
+│   └── create.blade.php            # 게시글 작성 폼
+└── routes/
+    └── web.php                     # 라우트 정의
 
-## Learning Laravel
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## 학습개념
+- MVC 패턴 : Model, View, Controller 구조 
+- Eloquent ORM : 데이터베이스 조작을 위한 객체 관계 매핑
+- Blade 템플릿 : Laravel 의 템플릿 엔진 사용
+- 라우팅 : RESTful 리소스 라우트 활용
+- 폼 유효성 검사 : 서버사이드 validation 
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
-
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-## Laravel Sponsors
-
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
-
-### Premium Partners
-
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## 마치며 
+가장 기본적인 페이지 만들어 보았는데도 
+페이지를 만드는데, 코드를 작성하고 개발하는데 시간단축 및 능률이 올라가는것을 체감했다
